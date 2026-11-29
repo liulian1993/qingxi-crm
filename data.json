@@ -1,7 +1,7 @@
 {
   "version": 2,
   "app": "清洗剂客户管理",
-  "updatedAt": "2026-11-29T06:18:06.195Z",
+  "updatedAt": "2026-11-29T13:36:15.564Z",
   "customers": [
     {
       "company": "浙江科能达电气有限公司",
@@ -38,6 +38,18 @@
     }
   ],
   "notes": [
+    {
+      "id": "b2d27c83-52cc-4ae6-8955-4d2915f42b30",
+      "kind": "summary",
+      "content": "第 8 章组装残留物：脏东西长什么样、为什么难洗\n导体节距（pitch）：相邻导体中心到中心的距离；\n导体间距（spacing）：相邻导体边缘的可见距离；\n托高（standoff）：板面到器件底面的距离。",
+      "customerId": "",
+      "companyName": "",
+      "dueDate": "",
+      "done": false,
+      "tags": [],
+      "createdAt": "2026-11-29T13:36:14.649Z",
+      "updatedAt": "2026-11-29T13:36:14.649Z"
+    },
     {
       "id": "0c8025e1-c980-4ca7-ba4d-ed80da8e1c35",
       "kind": "summary",
