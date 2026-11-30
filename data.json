@@ -1,7 +1,7 @@
 {
   "version": 2,
   "app": "清洗剂客户管理",
-  "updatedAt": "2026-11-30T00:46:52.167Z",
+  "updatedAt": "2026-11-30T00:57:53.070Z",
   "customers": [
     {
       "company": "浙江科能达电气有限公司",
@@ -53,14 +53,14 @@
     {
       "id": "19f3830e-5e6d-4b65-ac20-519daf27699b",
       "kind": "summary",
-      "content": "助焊剂 ：   水基型助焊剂，   乙醇型助焊剂",
+      "content": "助焊剂 ：   水基型助焊剂，   乙醇型助焊剂\n选择波峰焊： 助焊剂喷嘴（助焊剂+酒精 两跟管连着喷嘴） + 预热段  + 锡嘴 （喷锡焊接）",
       "customerId": "",
       "companyName": "",
       "dueDate": "",
       "done": false,
       "tags": [],
       "createdAt": "2026-11-29T13:36:44.129Z",
-      "updatedAt": "2026-11-29T13:36:44.129Z"
+      "updatedAt": "2026-11-30T00:57:52.155Z"
     },
     {
       "id": "b2d27c83-52cc-4ae6-8955-4d2915f42b30",
