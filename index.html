@@ -1145,6 +1145,9 @@ main{padding-bottom:88px}
 <script>
 'use strict';
 
+/* 应用版本号：每次部署时由部署脚本替换为新的时间戳，用于检测浏览器是否缓存了旧页面 */
+window.__APP_VERSION__ = '2026-11-30T07-47-16-213Z';
+
 /* ==================== 常量与数据模型 ==================== */
 const STAGES = [
   { name: '线索', tone: 'slate' },
@@ -5669,6 +5672,40 @@ async function migrateLocalToCloud() {
   };
 }
 
+/* 检测线上是否有新版本：有则提示并自动刷新，避免浏览器长期缓存旧 index.html
+   （GitHub Pages 的 HTML 默认有缓存，用户常常拿不到刚部署的修复）。
+   对比仓库根目录 version.json 与页面内嵌的 window.__APP_VERSION__。 */
+let _updateReloading = false;
+async function checkAppUpdate() {
+  if (_updateReloading) return;
+  try {
+    const now = Date.now();
+    const last = parseInt(localStorage.getItem('qingxi_ver_check_at') || '0', 10);
+    if (now - last < 3 * 60 * 1000) return; // 3 分钟内不重复请求
+    localStorage.setItem('qingxi_ver_check_at', String(now));
+    const cur = window.__APP_VERSION__ || '';
+    const res = await fetch('version.json?cb=' + now, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const latest = data && data.version ? String(data.version) : '';
+    if (!latest || !cur) return;
+    // 刚为这个版本刷新过（Pages 可能还在发布），跳过本轮，避免刷新死循环
+    if (sessionStorage.getItem('qingxi_update_pending') === latest) {
+      sessionStorage.removeItem('qingxi_update_pending');
+      return;
+    }
+    if (latest !== cur) {
+      _updateReloading = true;
+      sessionStorage.setItem('qingxi_update_pending', latest);
+      try { toast('检测到新版本，正在刷新页面…', 'info'); } catch (e) {}
+      setTimeout(() => location.reload(), 900);
+    }
+  } catch (e) { /* 离线 / 限流 / 文件不存在时静默，不打扰用户 */ }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkAppUpdate();
+});
+
 /* ==================== 启动 ==================== */
 async function init() {
   bindGlobalEvents();
@@ -5693,6 +5730,7 @@ async function init() {
     }
   }
   renderApp();
+  checkAppUpdate(); // 启动后检测一次是否有新版本
 }
 
 if (document.readyState === 'loading') {
