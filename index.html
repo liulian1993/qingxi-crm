@@ -2001,12 +2001,16 @@ let imagesLoadingFor = null;
 
 function imageUrl(img) {
   if (!img) return '';
-  if (img.path) return img.path;
-  if (!img.blob) return '';
-  if (!imageUrlCache.has(img.id)) {
-    imageUrlCache.set(img.id, URL.createObjectURL(img.blob));
+  // 优先用内存里的 blob 即时显示，避免图片刚提交、GitHub Pages 还没发布时
+  // 用 path 走网络请求撞到 404（保存后当次会话 blob 一定在）
+  if (img.blob) {
+    if (!imageUrlCache.has(img.id)) {
+      imageUrlCache.set(img.id, URL.createObjectURL(img.blob));
+    }
+    return imageUrlCache.get(img.id);
   }
-  return imageUrlCache.get(img.id);
+  if (img.path) return img.path;
+  return '';
 }
 function revokeImageUrl(id) {
   if (imageUrlCache.has(id)) {
@@ -2018,6 +2022,26 @@ function revokeAllImageUrls() {
   imageUrlCache.forEach(url => URL.revokeObjectURL(url));
   imageUrlCache.clear();
 }
+
+// 图片加载失败自动重试：刚上传的图片可能因 GitHub Pages 尚未重新发布而 404，
+// 这里用退避重试（带缓存破坏参数）等 Pages build 完成后自动显示，避免一直挂裂图。
+// error 事件不冒泡，所以用捕获阶段在 document 上统一拦截。
+document.addEventListener('error', (e) => {
+  const el = e.target;
+  if (!el || el.tagName !== 'IMG') return;
+  let src = '';
+  try { src = el.currentSrc || el.src || ''; } catch (err) { return; }
+  if (!src || src.startsWith('blob:') || src.startsWith('data:')) return;
+  if (!/^https?:/i.test(src)) return;
+  const tries = parseInt(el.dataset.imgRetry || '0', 10);
+  if (tries >= 6) return;
+  el.dataset.imgRetry = String(tries + 1);
+  const delay = 1500 * (tries + 1);
+  setTimeout(() => {
+    const base = src.split('?')[0].split('#')[0];
+    el.src = base + '?cb=' + Date.now();
+  }, delay);
+}, true);
 
 /* ==================== 页面骨架 ==================== */
 function renderApp() {
