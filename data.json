@@ -1,8 +1,49 @@
 {
   "version": 2,
   "app": "清洗剂客户管理",
-  "updatedAt": "2026-12-04T00:46:04.973Z",
+  "updatedAt": "2026-12-04T00:46:47.238Z",
   "customers": [
+    {
+      "company": "东莞日林（贸易商，全称待核实）",
+      "contact": "黄小姐",
+      "title": "",
+      "phone": "15817741868",
+      "wechat": "",
+      "email": "",
+      "address": "广东省东莞市樟木头镇",
+      "website": "",
+      "industry": "贸易商（清洗设备/清洗剂）",
+      "scale": "",
+      "source": "网销",
+      "sampleStructure": "钢网（喷淋清洗）",
+      "process": "SMT锡膏印刷",
+      "solderAlloy": "",
+      "contaminant": "锡膏/红胶残留",
+      "currentCleaning": "喷淋清洗（博洋ES-1500D）",
+      "cleaningEquipment": "博洋ES-1500D（30KW/AC380V/气0.5-0.7MPa/2025-01-15）",
+      "difficulty": "渠道差价/共腔待验证；铝框+绷网胶兼容（中性红线）",
+      "cleanlinessStandard": "",
+      "currentBrand": "待核实（疑W1000R碱性15元/L）",
+      "replaceReason": "成本/渠道差价",
+      "wasteRequirement": "",
+      "stage": "报价",
+      "nextFollowUp": "",
+      "sampleDate": "",
+      "notes": "EC-200报价35元/L≈700元/20kg桶、浓缩102元/L≈2040元/桶（密度1.0假设待查TDS）；渠道价未申请；红线不跳单不裸降；博洋售后18826564330；终端身份/月用量/烘干待确认。",
+      "id": "1fe69c13-5a75-42ba-816b-55e56537d6c5",
+      "createdAt": "2026-11-30T05:19:54.341Z",
+      "updatedAt": "2026-12-04T00:46:46.320Z",
+      "isSample": false,
+      "followUps": [
+        {
+          "id": "6f0c1e0f-25c9-46ca-8eb8-fa18776389e9",
+          "date": "2026-12-04",
+          "method": "电话",
+          "content": "终端客户觉得贵了。    申请2桶包邮，  让她继续跟进",
+          "createdAt": "2026-12-04T00:46:46.320Z"
+        }
+      ]
+    },
     {
       "company": "浙江科能达电气有限公司",
       "contact": "王双全",
@@ -84,39 +125,6 @@
           "createdAt": "2026-12-04T00:45:29.177Z"
         }
       ]
-    },
-    {
-      "company": "东莞日林（贸易商，全称待核实）",
-      "contact": "黄小姐",
-      "title": "",
-      "phone": "15817741868",
-      "wechat": "",
-      "email": "",
-      "address": "广东省东莞市樟木头镇",
-      "website": "",
-      "industry": "贸易商（清洗设备/清洗剂）",
-      "scale": "",
-      "source": "网销",
-      "sampleStructure": "钢网（喷淋清洗）",
-      "process": "SMT锡膏印刷",
-      "solderAlloy": "",
-      "contaminant": "锡膏/红胶残留",
-      "currentCleaning": "喷淋清洗（博洋ES-1500D）",
-      "cleaningEquipment": "博洋ES-1500D（30KW/AC380V/气0.5-0.7MPa/2025-01-15）",
-      "difficulty": "渠道差价/共腔待验证；铝框+绷网胶兼容（中性红线）",
-      "cleanlinessStandard": "",
-      "currentBrand": "待核实（疑W1000R碱性15元/L）",
-      "replaceReason": "成本/渠道差价",
-      "wasteRequirement": "",
-      "stage": "报价",
-      "nextFollowUp": "",
-      "sampleDate": "",
-      "notes": "EC-200报价35元/L≈700元/20kg桶、浓缩102元/L≈2040元/桶（密度1.0假设待查TDS）；渠道价未申请；红线不跳单不裸降；博洋售后18826564330；终端身份/月用量/烘干待确认。",
-      "id": "1fe69c13-5a75-42ba-816b-55e56537d6c5",
-      "createdAt": "2026-11-30T05:19:54.341Z",
-      "updatedAt": "2026-11-30T05:19:54.341Z",
-      "isSample": false,
-      "followUps": []
     }
   ],
   "notes": [
